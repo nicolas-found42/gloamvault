@@ -3,6 +3,7 @@
 #include "vigil.hpp"
 #include <CommonCrypto/CommonDigest.h>
 #include <AppKit/AppKit.h>
+#include <png.h>
 #include <filesystem>
 #include <map>
 #include <sstream>
@@ -19,13 +20,14 @@ struct Image {
     std::vector<bool> coverage;
     bool opaque(int x, int y) const { return x >= 0 && x < w && y >= 0 && y < h && coverage.at(y * w + x); }
     Image() = default;
-    Image(SDL_Renderer *r, CGImageRef image, bool keepMask = false) {
+    // Text is drawn by AppKit into premultiplied pixels. The sprite package
+    // takes a separate straight-RGBA path to preserve translucent edges.
+    Image(SDL_Renderer *r, CGImageRef image) {
         if (!image)
-            throw std::runtime_error("Invalid Gloamvault image");
+            throw std::runtime_error("Invalid label image");
         w = CGImageGetWidth(image);
         h = CGImageGetHeight(image);
-        if (w < 1 || h < 1 || w > 4096 || h > 4096)
-            throw std::runtime_error("Invalid image dimensions");
+        validate();
         Bytes buf(w * h * 4);
         auto space = CGColorSpaceCreateWithName(kCGColorSpaceSRGB);
         auto ctx = CGBitmapContextCreate(buf.data(), w, h, 8, w * 4, space,
@@ -34,18 +36,44 @@ struct Image {
         CGColorSpaceRelease(space);
         if (!ctx)
             throw std::runtime_error("Image conversion failed");
+        CGContextSetBlendMode(ctx, kCGBlendModeCopy);
         CGContextDrawImage(ctx, CGRectMake(0, 0, w, h), image);
         CGContextRelease(ctx);
-        if (keepMask)
-            coverage.resize(w * h);
         for (size_t i = 0; i < buf.size(); i += 4) {
             int a = buf[i + 3];
-            if (keepMask)
-                coverage[i / 4] = a > 64;
             if (a > 0 && a != 255)
                 for (int j = 0; j < 3; j++)
                     buf[i + j] = std::min(255, (buf[i + j] * 255 + a / 2) / a);
         }
+        upload(r, buf);
+    }
+
+    Image(SDL_Renderer *r, const Bytes &encoded, Bytes &workspace, bool mask) {
+        png_image png{};
+        png.version = PNG_IMAGE_VERSION;
+        std::unique_ptr<png_image, decltype(&png_image_free)> guard(&png, png_image_free);
+        if (!png_image_begin_read_from_memory(&png, encoded.data(), encoded.size()))
+            throw std::runtime_error(png.message);
+        w = png.width;
+        h = png.height;
+        validate();
+        png.format = PNG_FORMAT_RGBA;
+        workspace.resize(PNG_IMAGE_SIZE(png));
+        if (!png_image_finish_read(&png, nullptr, workspace.data(), 0, nullptr))
+            throw std::runtime_error(png.message);
+        if (mask) {
+            coverage.resize(w * h);
+            for (size_t i = 0; i < coverage.size(); ++i)
+                coverage[i] = workspace[4 * i + 3] > 64;
+        }
+        upload(r, workspace);
+    }
+
+    void validate() const {
+        if (w < 1 || h < 1 || w > 4096 || h > 4096)
+            throw std::runtime_error("Invalid image dimensions");
+    }
+    void upload(SDL_Renderer *r, const Bytes &buf) {
         texture.reset(SDL_CreateTexture(r, SDL_PIXELFORMAT_RGBA32, SDL_TEXTUREACCESS_STATIC, w, h));
         if (!texture || SDL_UpdateTexture(texture.get(), nullptr, buf.data(), w * 4) < 0)
             throw std::runtime_error(SDL_GetError());
@@ -62,6 +90,7 @@ struct Image {
     }
 };
 class Package {
+    Bytes workspace;
     std::filesystem::path root;
     std::map<std::string, std::string> manifest;
     Bytes read(const std::string &file) {
@@ -94,6 +123,7 @@ class Package {
 
   public:
     SDL_Renderer *r;
+    void finishLoading() { Bytes{}.swap(workspace); }
     Package(SDL_Renderer *r) : root(NSBundle.mainBundle.resourcePath.fileSystemRepresentation), r(r) {
         root /= "Vault";
         auto bytes = read("inventory.txt");
@@ -108,18 +138,9 @@ class Package {
         return std::istringstream(std::string(b.begin(), b.end()));
     }
     Image image(const std::string &name) {
-        auto b = checked(name);
-        auto data = CFDataCreateWithBytesNoCopy(nullptr, b.data(), b.size(), kCFAllocatorNull);
-        auto source = CGImageSourceCreateWithData(data, nullptr);
-        auto cg = source ? CGImageSourceCreateImageAtIndex(source, 0, nullptr) : nullptr;
-        if (source)
-            CFRelease(source);
-        CFRelease(data);
-        if (!cg)
-            throw std::runtime_error("Invalid Gloamvault image: " + name);
-        Image result(r, cg, name.starts_with("enemy/"));
-        CGImageRelease(cg);
-        return result;
+        const bool mask = name.starts_with("enemy/") || name == "gate.png" || name == "front.png" ||
+                          name == "west.png" || name == "east.png" || name == "edge.png";
+        return Image(r, checked(name), workspace, mask);
     }
 };
 struct Frame {

@@ -10,20 +10,34 @@ set(SDL_TEST OFF CACHE BOOL "" FORCE)
 FetchContent_Declare(SDL2 URL https://www.libsdl.org/release/SDL2-2.32.10.tar.gz
  URL_HASH SHA256=5f5993c530f084535c65a6879e9b26ad441169b3e25d789d83287040a9ca5165)
 FetchContent_MakeAvailable(SDL2)
+# Same revision as DevilutionX cc73da31, 3rdParty/libpng.
+set(PNG_SHARED OFF CACHE BOOL "" FORCE)
+set(PNG_FRAMEWORK OFF CACHE BOOL "" FORCE)
+set(PNG_STATIC ON CACHE BOOL "" FORCE)
+set(PNG_TESTS OFF CACHE BOOL "" FORCE)
+set(PNG_TOOLS OFF CACHE BOOL "" FORCE)
+set(SKIP_INSTALL_ALL ON)
+FetchContent_Declare(libpng URL https://github.com/pnggroup/libpng/archive/3061454d980de7d53608f594194cfac722721d2a.tar.gz
+ URL_HASH SHA256=a2569b7553971e36e86c8f75b9d1b5abbe92c436e05169afe3f0072e937f3536)
+FetchContent_MakeAvailable(libpng)
+target_include_directories(png_static INTERFACE "${libpng_SOURCE_DIR}" "${libpng_BINARY_DIR}")
+
 add_library(DevilutionXPlatform STATIC engine/display.cpp)
 target_include_directories(DevilutionXPlatform PUBLIC engine)
 target_link_libraries(DevilutionXPlatform PUBLIC SDL2::SDL2-static)
 add_executable(Gloamvault MACOSX_BUNDLE main.mm)
 target_compile_options(Gloamvault PRIVATE -fobjc-arc -Wall -Wextra)
-target_link_libraries(Gloamvault PRIVATE DevilutionXPlatform "-framework AppKit" "-framework ImageIO")
-set_target_properties(Gloamvault PROPERTIES MACOSX_BUNDLE_GUI_IDENTIFIER game.gloamvault.native
+target_link_libraries(Gloamvault PRIVATE DevilutionXPlatform png_static "-framework AppKit")
+set_target_properties(Gloamvault PROPERTIES MACOSX_BUNDLE_ICON_FILE Gloamvault.icns
+ MACOSX_BUNDLE_GUI_IDENTIFIER game.gloamvault.native
  MACOSX_BUNDLE_BUNDLE_NAME Gloamvault MACOSX_BUNDLE_BUNDLE_VERSION 1 MACOSX_BUNDLE_SHORT_VERSION_STRING "${PROJECT_VERSION}")
 add_executable(replay tests/replay.cpp)
 target_include_directories(replay PRIVATE .)
 enable_testing()
 set(proof "${CMAKE_CURRENT_BINARY_DIR}/proof")
 add_test(NAME reference COMMAND node native/tests/reference.mjs "${proof}" WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/..")
-add_test(NAME replay COMMAND replay "${proof}/court.txt" "${proof}/loss.trace" "${proof}/restore.trace" "${proof}/pursuit.trace" "${proof}/apron.trace")
+add_test(NAME replay COMMAND replay "${proof}/court.txt" "${proof}/loss.trace" "${proof}/restore.trace" "${proof}/pursuit.trace" "${proof}/apron.trace"
+ "${proof}/cover.trace" "${proof}/turn.trace")
 set_tests_properties(replay PROPERTIES DEPENDS reference)
 add_executable(duel tests/duel.cpp)
 target_include_directories(duel PRIVATE .)

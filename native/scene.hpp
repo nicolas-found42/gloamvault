@@ -114,6 +114,7 @@ struct Chamber : Screen {
         : Screen(p.r), base(p.image("base.png")), west(p.image("west.png")), east(p.image("east.png")),
           edge(p.image("edge.png")), gate(p.image("gate.png")), front(p.image("front.png")),
           halo(p.image("halo.png")), shade(p.image("shade.png")), hero(p, "keeper"), enemy(p, "enemy") {
+        p.finishLoading();
         auto input = p.open("layers.txt");
         std::string name;
         int w, h;
@@ -123,12 +124,36 @@ struct Chamber : Screen {
     }
     void dress(Package &p) {
         hero = Atlas(p, armor ? "keeper" : "mantle");
+        p.finishLoading();
         heroPose = {};
         armor = !armor;
     }
     void glow(V p, double radius, double height, int alpha, SDL_Color c = {255, 137, 54, 255}) {
         halo.draw(r, cam.rect(p - V{radius, height}, radius * 2, height * 2),
                   {c.r, c.g, c.b, Uint8(std::clamp(alpha, 0, 255))}, nullptr, SDL_BLENDMODE_ADD);
+    }
+    // Reuse the alpha of the current pose. Keep the feet at the projected root
+    // and let the shadow shorten as the body falls to the flags.
+    void castShadow(const Atlas &a, const Frame &f, V feet, V light, double height) {
+        const auto &sheet = a.pages.at(f.page);
+        const auto rect = f.rect;
+        const double unit = 120 / a.pixels;
+        const V ray = (feet - light).unit();
+        const double length = .72 * height;
+        const auto vertex = [&](double x, double y) {
+            const double up = (f.pivot.z - y) * unit;
+            const V ground =
+                feet + V{(x - f.pivot.x) * unit, -.09 * up} + V{ray.x, ray.z * .57} * (up * length);
+            const V screen = cam.screen(ground);
+            return SDL_Vertex{{float(screen.x), float(screen.z)},
+                              {7, 3, 12, Uint8(y == 0 ? 62 : 144)},
+                              {float((x + rect.x) / sheet.w), float((y + rect.y) / sheet.h)}};
+        };
+        const SDL_Vertex v[] = {vertex(0, 0), vertex(rect.w, 0), vertex(rect.w, rect.h), vertex(0, rect.h)};
+        constexpr int indices[] = {0, 1, 2, 2, 3, 0};
+        SDL_SetTextureBlendMode(sheet.texture.get(), SDL_BLENDMODE_BLEND);
+        if (SDL_RenderGeometry(r, sheet.texture.get(), v, 4, indices, 6) < 0)
+            throw std::runtime_error(SDL_GetError());
     }
     void compose(const Vigil &m, int mode, bool targeted) {
         cam.frame(w, h, m, mode);
@@ -150,15 +175,29 @@ struct Chamber : Screen {
             glow(p, 121, 135, 76 + pulse * 9);
             glow(p, 45, 45, 55 + 15 * pulse);
         }
-        glow({917, 74}, 510, 272, m.lit ? 190 : 39);
+        glow({917, 74}, 510, 272, m.lit ? 125 : 18);
         if (m.lit) {
-            glow({1062, 277}, 621, 441, 120);
+            glow({1062, 277}, 621, 441, 82);
             glow({1180, 315}, 130, 60, 175);
         }
         V lamp = hp + (heroPose.frame->lamp - heroPose.frame->pivot) * (120 / hero.pixels);
         double strength = m.h.hp ? 1 : std::clamp(1 - m.h.time / 1.25, 0., 1.);
         glow(hp, m.wide ? 288 : 128, m.wide ? 156 : 76, (112 + pulse * 4) * strength);
         glow({lamp.x, hp.z}, 30, 111, 66 * strength);
+        // The floor receives both shadows before either body is drawn.
+        // Quantize the width of small ripples, never the lantern position.
+        for (int i = 0; i < 18; ++i) {
+            const double ripple = sin(i * 37.47 + m.time * 1.7);
+            const double width = 5 + 3 * sin(i * 13.17) + 2 * ripple;
+            glow({lamp.x + ripple * 3, hp.z + 3.0 * i}, width * 2, 2.7, 95 * strength * (1. - i / 18.));
+        }
+        auto elevation = [](const Body &body) {
+            if (body.phase == "dead")
+                return 0.;
+            return body.hp ? 1. : std::max(0., 1 - body.time);
+        };
+        castShadow(hero, *heroPose.frame, hp, {lamp.x, hp.z + 21}, elevation(m.h));
+        castShadow(enemy, *foePose.frame, ep, hp, elevation(m.e));
         auto actor = [&](bool foe, bool ghost) {
             auto &atlas = foe ? enemy : hero;
             auto &body = foe ? m.e : m.h;
@@ -168,12 +207,13 @@ struct Chamber : Screen {
             double size = 120 / atlas.pixels;
             if (!ghost) {
                 shade.draw(r, cam.rect(pos - V{33, 11}, 66, 22), {8, 4, 10, 180});
-                shade.draw(r, cam.rect(pos - V{11, 10}, 70, 27), {8, 4, 10, 101});
+                if (!body.hp)
+                    shade.draw(r, cam.rect(pos - V{54, 23}, 108, 46), {8, 4, 10, 156});
             }
             auto rect = cam.rect(pos - f.pivot * size, f.rect.w * size, f.rect.h * size);
-            SDL_Color c = foe ? SDL_Color{225, 227, 246, 255} : SDL_Color{255, 245, 217, 255};
+            SDL_Color c = foe ? SDL_Color{181, 195, 217, 255} : SDL_Color{245, 225, 207, 255};
             if (body.phase == "dead")
-                c.a = 160;
+                c = {135, 124, 147, 232};
             if (body.phase == "hurt")
                 c = {255, 124, 99, 255};
             if (ghost)
@@ -189,6 +229,11 @@ struct Chamber : Screen {
             atlas.pages.at(f.page).draw(r, rect, c, &f.rect);
             if (!foe && !ghost)
                 glow(lamp, 81, 88, (128 + 7 * pulse) * strength);
+            if (foe && body.phase == "windup" && !ghost) {
+                // A glint follows the lifted steel. No directional ground effect.
+                const double lift = std::clamp((body.time - .14) / .48, 0., 1.);
+                glow(pos + (f.tip - f.pivot) * size, 19, 28, int(206 * lift), {255, 188, 113, 255});
+            }
             if (body.phase == "strike" && std::abs(body.time - (foe ? .10 : .31)) < .055)
                 glow(pos + (f.tip - f.pivot) * size, 33, 33, 159);
         };
@@ -207,16 +252,21 @@ struct Chamber : Screen {
         glow({806, 231}, 95, 99, 97 + 12 * pulse);
         glow({832, 697}, 107, 155, 62 + 9 * pulse);
         glow({1530, 552}, 100, 110, 79 + 6 * pulse);
-        auto hidden = [](V p) {
-            return (p.z < 450 && p.x > 408 && p.x < 584) || (p.z < 510 && p.x > 1282 && p.x < 1471) ||
-                   (p.z < 790 && p.x > 527 && p.x < 1010 && p.z > 247 + abs(p.x - 808) * .73) ||
-                   (p.z < 424 && p.x > 1573);
+        // Inspect the actual exported alpha at the actor's head and chest.
+        // Openings in the railings, folds and chipped edges remain transparent.
+        auto hidden = [&](V p) {
+            auto overlaps = [&](const Image &image, const char *name) {
+                const auto q = p - origin.at(name);
+                return image.opaque(q.x, q.z - 48) || image.opaque(q.x, q.z - 92);
+            };
+            return (p.z < 450 && overlaps(west, "west")) || (p.z < 510 && overlaps(east, "east")) ||
+                   (p.z < 790 && overlaps(gate, "gate")) || (p.z < 424 && overlaps(edge, "edge")) ||
+                   overlaps(front, "front");
         };
-        if (hidden(ep))
+        if (hidden(ep) && m.e.hp)
             actor(true, true);
-        if (hidden(hp))
-            actor(false, true);
-        if ((hp - ep).len() < 83 && m.h.hp && m.e.hp && ep.z > hp.z)
+        const bool obscuredByEnemy = (hp - ep).len() < 72 && m.h.hp && m.e.hp && ep.z > hp.z;
+        if (hidden(hp) || obscuredByEnemy)
             actor(false, true);
         if (m.combat.wardEnd > m.time && m.h.hp) {
             glow(hp - V{0, 54}, 68, 95, 72, {249, 204, 121, 255});
