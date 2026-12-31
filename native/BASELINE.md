@@ -1,0 +1,21 @@
+# Gloamvault • internal native build
+
+Frozen browser 5160c41e795862465778f790b9ad52668a2b4288. node build.mjs --check verified 2,739,704 characters. Frozen DevilutionX cc73da31dc05d4a5398125af2f176bdbc7cf366a, modified platform subset. See engine/LICENSE.md. Internal noncommercial use only for this build. Preserve notices, include terms and mark modifications. No distribution or monetization clearance. No disc access. Archive art (including images with unclear or generated provenance) is reference only. No original master located in the project, Documents or Downloads. Reconstruct the rig and motions, inheriting only the camera, sample times, ground geometry and stride metadata. Reference script hashes 01e3eb8d082726bf0481667b2c9a7360cc804e982e35c89aa555ac8b23387a61 and 94373c9c2aca7bb4292d7fd531f22944c6278b97e9921b35b4ab6aa38d5ae5fa.
+
+## Decision and challenges
+
+1. DiabloMain in Source/diablo.cpp:2873 calls key and pad setup, LoadCoreArchives, options, language, ApplicationInit, archive validation, Lua, LoadGameArchives, text, player, spell, missile, monster, item, object, shrine and quest loaders, DiabloInit, splash and mainmenu_loop. Menu and game start bring session networking and global game logic. Lua hooks run too late. Dropping the missing-data dialog in headless mode leaves archive requests. Exclude this entire path, aggregate libdevilutionx, assets.cpp, demo, retail loaders, packaging scripts and game databases. Verify using an isolated visible application and resource audit.
+2. A conventional fork keeps indexed surfaces in dx.cpp, game movement and 20 Hz ticks. The 35 ms protection onset and alpha-lit edges are poor matches. Keep the platform subset, a new 60 Hz simulation and full-color 2D texture submission. No fallback to the Canvas implementation. Verify reference traces at every tick. Reconsider if platform reuse loses its value.
+3. Finished sheets cannot regenerate an armor change. Uniform rotations miss the diagonal targets. Retain calibrated rotations, test all six clips and record projected attachment points. Review actual moving overlap, wear and shadows in the same framing. Regeneration and hardware checks remain required.
+
+## Explicit dependency paths
+
+CMake Gloamvault → modified SDL2 portions of Source/utils/display.cpp (SpawnWindow, sizing, high DPI, renderer and resize), Source/engine/events.cpp (poll and filter duplicate touch events), Source/utils/is_of.hpp and geometry from Source/engine → SDL2 2.32.10 static (zlib, include LICENSE.txt). Use platform SDK frameworks for image decoding and type. Avoid appfat assertions and globals. No archived fonts. Gloamvault owns the package reader. Core audio via SDL when campaign work begins. A standalone SDL rewrite would lose the requested engine integration.
+
+macOS arm64 bundle first, then iOS/iPadOS smoke and physical sessions when SDK and devices are present. Separate WASM feasibility with no shareware loader. Preserve current browser access. Windows and Linux qualification remains future work.
+
+## Reference checks
+
+Run node native/tests/reference.mjs. A full step log includes inputs, positions, HP, phases, light, win/loss, restoration and ordered events. Loss, restored Vigil and right pier pursuit start from the normal spawn. scene.json freezes all routes. Use all three camera modes and the seven viewport sizes in plan §9.1. Tests/browser.cjs uses disposable Playwright storage and a local request resolver. Initial 120-frame M5 Pro Chromium samples at DPR 1, holding W, in ms (p50/p95) were Vigil 16.7/17.3, Hearth 16.7/17.9 at 1440×900, 16.7/17.3 for both at 393×752, 16.6/17.3 and 16.7/17.2 at 1280×852. The chapel canvas loses the navigation header height. These are desktop viewport observations only.
+
+Campaign fixtures include legacy and level-12 camp records, first-entry browser storage and act1–3 layouts at seed 35177. Future differential cases must cover held-pointer ownership, weapon contact and buffer, dodge and guard, powers and sustain, darkness and wall edges, rites and bosses, landmark and vault entry, gear comparison, market and buyback, interrupted channel, portal resume, death, retry after failed save, protected imports, ending and Long Vigil. See plan §§5 and 9 for boundaries.
