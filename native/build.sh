@@ -5,6 +5,8 @@ mkdir -p .scratch/{proof,build,bake}
 node native/tests/reference.mjs >.scratch/proof/routes.log
 if [[ ${1:-} = --bake ]]; then
  python3 native/art/materials.py
+ blender -b --factory-startup --python-exit-code 1 -P native/art/lantern.py --
+ bash native/art/icon.sh
  for role in keeper enemy mantle; do
   blender -b --factory-startup --python-exit-code 1 -P native/art/cast.py -- "$role"
  done
@@ -29,7 +31,12 @@ mkdir -p "$resources/Vault"
 rsync -a --delete .scratch/package/ "$resources/Vault/"
 cp native/engine/LICENSE.md "$resources/DevilutionX-License.md"
 cp native/NOTICE.txt "$resources/"
-cp native/SDL-License.txt "$resources/"
+cp native/PNG-License.txt native/SDL-License.txt "$resources/"
+if [[ ${1:-} = --bake ]]; then
+ cp .scratch/bake/Gloamvault.icns "$resources/"
+else
+ cp native/Gloamvault.icns "$resources/"
+fi
 codesign --force --sign - "$app"
 codesign --verify --deep --strict "$app"
 otool -L "$app/Contents/MacOS/Gloamvault" >.scratch/proof/linked.txt

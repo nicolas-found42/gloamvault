@@ -2,4 +2,5 @@ GLOAMVAULT
 This application contains a modified version of DevilutionX (diasurgical, revision cc73da31dc05d4a5398125af2f176bdbc7cf366a).
 Gloamvault adapts its display, input and geometry components for a separate game with original data, software and art. See DevilutionX-License.md for the Sustainable Use License version 1.0.
 Includes SDL 2.32.10, Copyright (C) 1997-2025 Sam Lantinga. See SDL-License.txt.
-Internal noncommercial development build.
+Includes libpng 1.6.58. See PNG-License.txt.
+Free noncommercial development build.

@@ -15,7 +15,7 @@ bash native/build.sh
 open .scratch/build/game/Gloamvault.app
 ```
 
-The first build downloads SDL 2.32.10 and verifies the archive. CMake links SDL statically. The build checks the exported art, runs simulation tests, assembles the resources and signs the app locally. You can move the resulting app and run it offline. This is a development build for free, noncommercial use.
+The first build downloads SDL 2.32.10 and libpng 1.6.58, verifies their checksums and links both statically. The build checks the exported art, runs simulation tests, assembles the resources and signs the app locally. You can move the resulting app and run it offline. This is a development build for free, noncommercial use.
 
 | Action | Control |
 | --- | --- |
@@ -34,4 +34,4 @@ The first build downloads SDL 2.32.10 and verifies the archive. CMake links SDL 
 
 The [native notes](native/README.md) describe replays, new art production and the boundary between the original game and the native build. The [baseline](native/BASELINE.md) records the pinned sources and early measurements.
 
-Gloamvault contains **modified portions of DevilutionX** under its [Sustainable Use License](native/engine/LICENSE.md). See [notices](native/NOTICE.txt) and the [SDL license](native/SDL-License.txt). The original game and artwork are separate from those dependencies.
+Gloamvault contains **modified portions of DevilutionX** under its [Sustainable Use License](native/engine/LICENSE.md). See [notices](native/NOTICE.txt), the [SDL license](native/SDL-License.txt) and the [PNG license](native/PNG-License.txt). The original game and artwork are separate from those dependencies.

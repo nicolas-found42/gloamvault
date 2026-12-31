@@ -1,6 +1,6 @@
 # The Broken Vigil
 
-This target builds a native macOS app from the repository root. The modified DevilutionX platform layer owns the SDL window, renderer lifecycle and event filtering. The encounter uses its geometry and random generator, an original 60 Hz continuous simulation and a 2D RGBA compositor. The package reader verifies each resource against the bundled inventory. No retail archive loader, web view, runtime skeletal animation or 3D scene ships in the application.
+This target builds a native macOS app from the repository root. The modified DevilutionX platform layer owns the SDL window, renderer lifecycle and event filtering. The encounter uses its geometry and random generator, an original 60 Hz continuous simulation and a 2D RGBA compositor. The package reader verifies each resource against the bundled inventory. The libpng decoder shares one RGBA scratch buffer across atlas pages and releases it after upload. Only the revenant and foreground layers keep a one-bit coverage mask for pointer targeting and occlusion. No retail archive loader, web view, runtime skeletal animation or 3D scene ships in the application.
 
 ## Combat
 
@@ -20,9 +20,9 @@ app=.scratch/build/game/Gloamvault.app/Contents/MacOS/Gloamvault
 "$app" --hidden --fast --size 1280 800 --commands native/tests/retry.input --frames 1300 --capture .scratch/retry
 ```
 
-- CTest checks the browser reference, native step comparison and 100 seeded pointer fights. The four comparisons use seed 35177 to preserve the reference contacts. Random misses and blocks deliberately change other outcomes.
+- CTest checks the browser reference, native step comparison and 100 seeded pointer fights. The six comparisons use seed 35177 to preserve the reference contacts. Random misses and blocks deliberately change other outcomes.
 - The SDL window check plays mouse presses and releases, including a loss, restart and victory in one process. Input coordinates refer to a 1280 × 800 logical window.
-- For performance omit capture, recording and fast mode. Add `--repeat 193` to the real-time restore run for a half-hour workload. Fast mode advances one fixed step per draw. Frame capture adds synchronous readback and PNG encoding.
+- For performance omit capture, recording and fast mode. Add `--repeat 193` to the real-time restore run for a half-hour workload. Fast mode advances one fixed step per draw. Use `--sample 13` with the turn trace or `--sample 50` with cover and pursuit for registered facing and occlusion captures. Frame capture adds synchronous readback and PNG encoding.
 - `--touch` shows the touch layout on desktop. `--camera 0`, `1` and `2` select Follow, Overview and Close. `--mantle` starts in the alternative outfit. Desktop resizing cannot establish physical mobile performance.
 
 ## Regenerate the art
@@ -32,8 +32,9 @@ The checked-in [assets](assets) are runtime exports. Run `bash native/build.sh -
 Production uses Blender 5.2, Python 3 with Pillow and NumPy, and the MaterialCraft, TextureCraft and PhotoCraft command line tools on PATH. Their executable names are `blender`, `python3`, `materialcraft-cli`, `texturecraft-cli` and `photocraft-cli`.
 
 1. `art/materials.py` authors material graphs, exports individual PBR maps and paints garment wear in UV space.
-2. `art/studio.py` sets the offline camera, lights, materials and color transform. `art/cast.py` constructs the dressed meshes, armature, keyed poses and eight views for each actor. It saves editable, packed Blender masters under `.scratch/bake/{keeper,enemy,mantle}`.
-3. `art/court.py` generates the chapel master and its occlusion layers. `art/finish.py` produces graded PhotoCraft masters, registered crops and light masks.
-4. `art/pack.py` trims, checks pivots and clipping, packs the strips and records weapon and lantern anchors. The only historical animation inputs are calibration and timing metadata. The JS atlas reader checks the resulting six clips in all directions. `art/seal.py` writes the native tables and checksums.
+2. `art/lantern.py` renders the Keeper’s brass lantern medallion. `art/icon.sh` makes the standard and Retina macOS icon set.
+3. `art/studio.py` sets the offline camera, lights, materials and color transform. `art/cast.py` constructs the dressed meshes, armature, keyed poses and eight views for each actor. It saves editable, packed Blender masters under `.scratch/bake/{keeper,enemy,mantle}`.
+4. `art/court.py` generates the chapel master and its occlusion layers. `art/finish.py` produces graded PhotoCraft masters, registered crops and light masks.
+5. `art/pack.py` trims, checks pivots and clipping, packs the strips and records weapon and lantern anchors. The only historical animation inputs are calibration and timing metadata. The JS atlas reader checks the resulting six clips in all directions. `art/seal.py` writes the native tables and checksums.
 
 Before replacing the committed exports, compare the scene registration, every actor's points and the game in motion. Local recipes and generated masters are separate from release approval.

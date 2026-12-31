@@ -324,7 +324,7 @@ static int run(int argc, char **argv) {
     devilution::Size size{0, 0};
     bool hidden = false, fast = false, record = false;
     std::string trace, folder, commands;
-    int frames = 0, repeat = 1;
+    int frames = 0, repeat = 1, sample = 0;
     Controls ctl;
     for (int i = 1; i < argc; i++) {
         std::string arg = argv[i];
@@ -339,6 +339,11 @@ static int run(int argc, char **argv) {
             fast = true;
         if (arg == "--repeat")
             repeat = stoi(val());
+        if (arg == "--sample") {
+            sample = stoi(val());
+            if (sample < 1)
+                throw std::runtime_error("Sample interval must be positive");
+        }
         if (arg == "--record")
             record = true;
         if (arg == "--commands")
@@ -483,7 +488,7 @@ static int run(int argc, char **argv) {
             hud(g, m, ctl);
             draw.push_back(1000 * (now() - t));
             if (!folder.empty() &&
-                (record || count == 0 || !events.empty() || count + 1 == frames || ctl.exit))
+                (record || count == 0 || (sample && count % sample == 0) || !events.empty() || count + 1 == frames || ctl.exit))
                 capture(d.renderer, folder + "/" + std::to_string(count) + ".png");
             SDL_RenderPresent(d.renderer);
             if (++count == frames)
