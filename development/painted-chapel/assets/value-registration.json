@@ -1,0 +1,232 @@
+{
+  "kind": "Approximate hard-feature clean-source\u2192new-atlas affine registration; read-only numeric analysis",
+  "approximate_affine_new_to_old_rows_2x3": [
+    [
+      1.0445663261382365,
+      -0.012616810785633453,
+      -35.599279865408135
+    ],
+    [
+      0.005417659704424888,
+      1.0659057423304001,
+      1.2973319807733854
+    ]
+  ],
+  "landmarks": [
+    {
+      "landmark": "hood",
+      "candidate_atlas_roi": [
+        284,
+        27,
+        52,
+        58
+      ],
+      "clean_source_center": [
+        330.5,
+        49.5
+      ],
+      "atlas_target_center": [
+        310.0,
+        56.0
+      ],
+      "gradient_NCC": 0.6000669653955387,
+      "search_offset": [
+        -5,
+        1
+      ],
+      "fitted_atlas_center": [
+        309.00535878939013,
+        55.850202758440616
+      ],
+      "fit_residual_source_pixels": 1.0058580175264644
+    },
+    {
+      "landmark": "face",
+      "candidate_atlas_roi": [
+        319,
+        93,
+        38,
+        42
+      ],
+      "clean_source_center": [
+        359.5,
+        104.0
+      ],
+      "atlas_target_center": [
+        338.0,
+        114.0
+      ],
+      "gradient_NCC": 0.7347235548240959,
+      "search_offset": [
+        -3,
+        1
+      ],
+      "fitted_atlas_center": [
+        338.61016605958207,
+        114.09917784687575
+      ],
+      "fit_residual_source_pixels": 0.6181738150203548
+    },
+    {
+      "landmark": "clasp",
+      "candidate_atlas_roi": [
+        330,
+        145,
+        34,
+        29
+      ],
+      "clean_source_center": [
+        368.5,
+        146.5
+      ],
+      "atlas_target_center": [
+        347.0,
+        159.5
+      ],
+      "gradient_NCC": 0.809030756730125,
+      "search_offset": [
+        -2,
+        1
+      ],
+      "fitted_atlas_center": [
+        347.4750485364367,
+        159.44893083325758
+      ],
+      "fit_residual_source_pixels": 0.4777856964816111
+    },
+    {
+      "landmark": "belt",
+      "candidate_atlas_roi": [
+        326,
+        232,
+        38,
+        34
+      ],
+      "clean_source_center": [
+        367.5,
+        231.0
+      ],
+      "atlas_target_center": [
+        345.0,
+        249.0
+      ],
+      "gradient_NCC": 0.8266755340338573,
+      "search_offset": [
+        -1,
+        1
+      ],
+      "fitted_atlas_center": [
+        345.3643616989125,
+        249.51254840047196
+      ],
+      "fit_residual_source_pixels": 0.628860326671
+    },
+    {
+      "landmark": "lantern",
+      "candidate_atlas_roi": [
+        428,
+        288,
+        57,
+        83
+      ],
+      "clean_source_center": [
+        474.5,
+        305.0
+      ],
+      "atlas_target_center": [
+        456.5,
+        329.5
+      ],
+      "gradient_NCC": 0.8259632826716387,
+      "search_offset": [
+        -3,
+        -1
+      ],
+      "fitted_atlas_center": [
+        456.19931459756685,
+        328.969262921295
+      ],
+      "fit_residual_source_pixels": 0.609994719607217
+    },
+    {
+      "landmark": "left_boot",
+      "candidate_atlas_roi": [
+        227,
+        529,
+        49,
+        43
+      ],
+      "clean_source_center": [
+        281.0,
+        513.5
+      ],
+      "atlas_target_center": [
+        251.5,
+        550.5
+      ],
+      "gradient_NCC": 0.8323221815339901,
+      "search_offset": [
+        3,
+        -1
+      ],
+      "fitted_atlas_center": [
+        251.44512544101352,
+        550.1622930443773
+      ],
+      "fit_residual_source_pixels": 0.3421362376304476
+    },
+    {
+      "landmark": "right_boot",
+      "candidate_atlas_roi": [
+        353,
+        498,
+        83,
+        42
+      ],
+      "clean_source_center": [
+        417.5,
+        484.0
+      ],
+      "atlas_target_center": [
+        394.5,
+        519.0
+      ],
+      "gradient_NCC": 0.7616166655881271,
+      "search_offset": [
+        0,
+        0
+      ],
+      "fitted_atlas_center": [
+        394.40062487705904,
+        519.4575841952844
+      ],
+      "fit_residual_source_pixels": 0.4682506922938026
+    }
+  ],
+  "fit_max_residual_source_pixels": 1.0058580175264644,
+  "fit_rms_residual_source_pixels": 0.6240470647434597,
+  "shared_feature_template_scale": [
+    0.972,
+    0.942
+  ],
+  "method_limit": "Appearance-based NCC on quiet hard features; not a recovered3Dcamera or exact joint identity. No artwork pixels transformed or rewritten.",
+  "patch_coverage": {
+    "existing_knife_arm_polygon_pixels": 6640,
+    "registered_clean_alpha_ge_32": 6640,
+    "registered_clean_alpha_ge_200": 6640,
+    "registered_clean_alpha_lt_32": 0,
+    "alpha_visible_bbox_first_clean_figure_within_y555": [
+      192,
+      18,
+      500,
+      536
+    ],
+    "source_sampling_bounds_for_mask": [
+      233.53462804853845,
+      225.45667676711835,
+      326.0962112981397,
+      401.52487272560836
+    ],
+    "limit": "Numeric mask alpha only; reconstructed volume/material seam/duplicate-limb approval requires actual moving rig frames"
+  }
+}

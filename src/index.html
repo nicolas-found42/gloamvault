@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#07060b">
+<title>Gloamvault</title>
+</head>
+<body>
+<style>
+/* __GLOAMVAULT_STYLES__ */
+</style>
+<div id="gv">
+  <canvas id="gv-canvas" tabindex="0" aria-label="Gloamvault dungeon view. WASD or arrows to move, Space to strike, Shift to dodge."></canvas>
+
+  <div id="gv-hud" hidden>
+    <div class="gv-vitals">
+      <div class="gv-label">Flame <span id="gv-flame-text">100 / 100</span></div>
+      <div class="gv-bar"><i id="gv-flame"></i></div>
+      <button type="button" id="gv-mapbtn" class="gv-map-open" aria-label="Open explored map. V" title="Open explored map · V"><canvas id="gv-map" width="192" height="64" aria-hidden="true"></canvas></button>
+    </div>
+    <div class="gv-right">
+      <button type="button" class="gv-chip" id="gv-packbtn">Pack 0/8</button>
+      <button type="button" class="gv-chip" id="gv-pause" aria-label="Open game menu. P">Menu</button>
+    </div>
+    <div class="gv-hud-secondary" hidden aria-hidden="true">
+      <div id="gv-weapon">Knife</div>
+      <div id="gv-gold" class="gv-gold">Gold 0</div>
+      <p id="gv-guide" class="gv-guide">The vault</p>
+      <div class="gv-prog">
+        <span id="gv-level">Lv 1</span>
+        <div class="gv-bar gv-bar-xp"><i id="gv-xp"></i></div>
+        <span id="gv-foes" class="gv-dim">0 awake</span>
+      </div>
+      <button type="button" class="gv-chip" id="gv-journal" aria-label="Open journey journal. L">Journal</button>
+      <button type="button" id="gv-portal" class="gv-chip" aria-label="Open a town portal. R" hidden>Portal</button>
+      <button type="button" class="gv-chip" id="gv-sound" aria-pressed="false" title="Tap to start music and effects">Enable sound</button>
+    </div>
+  </div>
+
+  <div id="gv-boss-hud" hidden><span id="gv-boss-name"></span><span id="gv-boss-phase"></span><div class="gv-boss-track"><i id="gv-boss-fill"></i></div></div>
+  <div id="gv-arrival" hidden aria-live="polite"><span class="gv-arrival-kicker"></span><strong class="gv-arrival-name"></strong><span class="gv-arrival-desc"></span></div>
+  <div id="gv-banner" role="status" hidden></div>
+  <button type="button" id="gv-exit" class="gv-chip" hidden>Climb out</button>
+
+  <div id="gv-stickhint" hidden>Move</div>
+  <button type="button" id="gv-dodge" aria-label="Dodge" hidden>Dodge</button>
+  <button type="button" id="gv-attack" aria-label="Strike" hidden>Strike</button>
+
+  <button type="button" id="gv-spell" aria-label="Cast equipped spell. Q" hidden>Lance</button>
+  <div id="gv-screen" hidden>
+    <div id="gv-screen-body"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+/* __GLOAMVAULT_SCRIPTS__ */
+})();
+</script>
+</body>
+</html>

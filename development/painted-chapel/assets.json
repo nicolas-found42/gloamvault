@@ -1,0 +1,22 @@
+{
+  "background": "./assets/chapel-background.png",
+  "keeper": "./assets/keeper-value-sheet.png",
+  "cleanBody": "./assets/keeper-value-body-clean.png",
+  "registration": "./assets/value-registration.json",
+  "shade": "./assets/lampless.png",
+  "shadeFrame": {
+    "rect": [
+      0,
+      0,
+      1024,
+      1536
+    ],
+    "pivot": [
+      570,
+      1600
+    ],
+    "heightBasis": 1507
+  },
+  "keeperMotion": "./assets/motion-keeper/manifest.json",
+  "enemyMotion": "./assets/motion-enemy/manifest.json"
+}

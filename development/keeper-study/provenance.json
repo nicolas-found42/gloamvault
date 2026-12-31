@@ -1,0 +1,98 @@
+{
+  "schema": "gloamvault-keeper-appearance/1",
+  "purpose": "Read-only development art study",
+  "fixture_visual_baseline_version": 39,
+  "art_direction_status": "Look selected for further work",
+  "walking_status": "Not approved; two requested step poses repeat a leading foot",
+  "capture_method": "Controlled native CPU Canvas using the current game renderer and an isolated keeper-painter substitution",
+  "capture_scope": [
+    "Matched fixed scene, camera, equipment stats and light settings",
+    "Current and painted keeper stills; no AI/input traversal simulation",
+    "Not browser screenshots, gameplay recordings or physical-device measurements"
+  ],
+  "art_scope": [
+    "Original generated painted appearance",
+    "One illustrated viewpoint, physical camera elevation unverified",
+    "Fixed outfit, blade and lantern with authored local lighting",
+    "No normal-map or physically relit material claim"
+  ],
+  "images_copied_without_modification": true,
+  "camp": {
+    "fixture": "Hearth arrival",
+    "player": [
+      400,
+      464
+    ],
+    "viewport": [
+      1280,
+      800
+    ],
+    "time": 4.2,
+    "ground_adapter_offset": 5
+  },
+  "dungeon": {
+    "fixture": "Burned Archive procession",
+    "player": [
+      1840,
+      304
+    ],
+    "viewport": [
+      1280,
+      800
+    ],
+    "same_scene_fields": [
+      "player",
+      "cell",
+      "view",
+      "camera",
+      "flame",
+      "snuffed",
+      "playerLight",
+      "litTorchIds",
+      "windupFoes"
+    ]
+  },
+  "game_source_sha256": {
+    "src/game.js": "0ecf53165d11eab232c98223c3e02104306abc23896d2186ea6627d626a98aa3",
+    "src/illustrated-actors.mjs": "af517d7c01c3b084ed3573a70c4a7b30965d7f71d2944e8967d9218667163346",
+    "src/gloam-light.mjs": "6d73c8f744fbf890a856e5de0ba60f721197ae1da47a30213881a82a7f40b55a",
+    "src/sanctuary.mjs": "28170fab3864a393c0bd607182db04397e8651f7844de6d8f1a78e58441ab55d"
+  },
+  "images": [
+    {
+      "file": "assets/keeper-poses.png",
+      "width": 1261,
+      "height": 1247,
+      "bytes": 1234003,
+      "sha256": "1ded08af87138cf557b0c084c06ed5d0d8d15530b85a42308d1cf5c6404de9b9"
+    },
+    {
+      "file": "assets/camp-current.png",
+      "width": 1280,
+      "height": 800,
+      "bytes": 1397752,
+      "sha256": "95251026942c73f3f647e81b5260778a4f2a9be640a555e77cfb0b28cd756252"
+    },
+    {
+      "file": "assets/camp-painted.png",
+      "width": 1280,
+      "height": 800,
+      "bytes": 1399694,
+      "sha256": "c34171d9dc87f5c9d0294c161ffaa102722ac103c149cb8c10f0a47ea2ccedd8"
+    },
+    {
+      "file": "assets/dungeon-current.png",
+      "width": 1280,
+      "height": 800,
+      "bytes": 1128111,
+      "sha256": "1a741ce71cd8a4be05ccff293cdf94567a1656b8406ab8bf63f27d944a53834f"
+    },
+    {
+      "file": "assets/dungeon-painted.png",
+      "width": 1280,
+      "height": 800,
+      "bytes": 1130082,
+      "sha256": "020325b93746398a8b074659a665f3f784f53d042fd7f5e62342ad14980a9ad9"
+    }
+  ]
+}
