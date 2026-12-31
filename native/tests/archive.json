@@ -1,0 +1,430 @@
+{
+ "assets/cathedral-arch.png": [
+  "e172b4dbcc95551926a382065cc691f2f89fd7b8c6211c709c7dfc43804913bd",
+  "excluded, historical generated or unverified source"
+ ],
+ "assets/gloam-ascent-frame.png": [
+  "962bcfaa276f16571882936c45e28782a50e25b84fc2fedd1705437e66312233",
+  "excluded, historical generated or unverified source"
+ ],
+ "assets/gloam-keyart.webp": [
+  "9af6194c0d3ebb11d61e78934619a941b28f0ba303360a8d57fb76f3b4735242",
+  "excluded, historical generated or unverified source"
+ ],
+ "assets/gloam-lantern-shrine.png": [
+  "224c0cb29c2134d1b12e833389b4ff86d5c2d8f3d864bfe978da8cb76dfb3f70",
+  "excluded, historical generated or unverified source"
+ ],
+ "assets/gothic-1.png": [
+  "f080e23fc69fcc229368dba160926d61ba55d9802b654d61029402fc47b2b9cb",
+  "excluded, historical generated or unverified source"
+ ],
+ "assets/gothic-2.png": [
+  "b9b7495ee468650aa349626aa44cc4e79b65c22be2c12f4dc0228b14df9f23f4",
+  "excluded, historical generated or unverified source"
+ ],
+ "assets/gothic-props.png": [
+  "cb88650d52d40a94c7ede8025945559beb291162a52069da358f035808120102",
+  "excluded, historical generated or unverified source"
+ ],
+ "assets/hearth-ground.png": [
+  "34a58349eda76878114bf4f16574c94d3a60ede36f80ee28f697d735fe39902c",
+  "excluded, historical generated or unverified source"
+ ],
+ "assets/icon.svg": [
+  "0ea87d5dd86cc34a8781ec4c2688f8924e4f36c930513c5b3f019067c166e98c",
+  "excluded, historical generated or unverified source"
+ ],
+ "assets/illustrated-base-sheet.webp": [
+  "6d40b8884cf5876ede8f574fcb3a05dbfa9cfafaaa71e35e114466c2bb5e6d1b",
+  "excluded, historical generated or unverified source"
+ ],
+ "assets/illustrated-loot-sheet.webp": [
+  "f908c6dce41117df6c128d6393a2c02d2a04756253dd7ef2b7b5be6847c650d9",
+  "excluded, historical generated or unverified source"
+ ],
+ "assets/illustrated-monuments.webp": [
+  "2dced8e51075fe0eec36efffda49a8abffbb706baeb2f297a0711ac265d6c5e2",
+  "excluded, historical generated or unverified source"
+ ],
+ "assets/last-hearth-kit.png": [
+  "c1dc1bc04fe3f9c7b12e2ea22d2f6cbd47db382819c9622c8f94c937630d3c45",
+  "excluded, historical generated or unverified source"
+ ],
+ "assets/rite-binding.webp": [
+  "3ecf8b41f1e929f824f15079e3c9437ca39a6aca7859889e11b6df11a92007df",
+  "excluded, historical generated or unverified source"
+ ],
+ "assets/rite-ember.webp": [
+  "5be1ed8ec02ac331940558065743642564de794830180803e30d2cc608412966",
+  "excluded, historical generated or unverified source"
+ ],
+ "assets/rite-ward.webp": [
+  "355bbed5b5e5c7d691bf17dcd5b0ddebd911301c1e1853e1a1dcc4b504417f88",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/courtyard/art/courtyard.png": [
+  "b970f37f6a64a8013ad6db2e82e0219fa128722619ae53613ce15e45f581c2a6",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/gloamvault-development-record.pdf": [
+  "5c9a8a8f2912346a0f8a51d906c4e64007d3fe3500d64d4556dccdb8cf0639d6",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/01-first-spark.png": [
+  "7cb6a8f921eebafb6f7143437629e22fdce97327096b164f7b7cb232527fe975",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/02-first-floor.png": [
+  "002c21156e81f8f9c5978af455a44e51a17970bbf56dd6f18648bf8e19d71fd2",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/03-first-sprites.png": [
+  "1f1553358779497da7dc1d20f28befc583d0201fa2b8a155063ba5369c4358af",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/04-environment-after.png": [
+  "a7e3161327b2ced0d8d104940d6a939a916e77eda1dac05971be20849a240fde",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/04-environment-before.png": [
+  "ab01f24b4bbf143b9544e586fe731b2d0dbf2df420f848f547913e6ca06c90c1",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/05-item-guidance.png": [
+  "3a8e44cbd9025ea5c141a5ed22d8596c55c478f83a7665f4efeb4213acbbad94",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/06-sanctuary.png": [
+  "63262478f7117ef43295e4b27e8f9fcd623487cbcd6b5ea507b164b6ac67910f",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/06-skills.png": [
+  "b0e7cd9ed9597e49fea6b4d15c12a82b08f33c7d6971f80640fe1481d78eb2af",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/07-ember-moth.png": [
+  "1e3e275edae234edd082772e68c57171990b9a22bf95617509b4697f6d181a2d",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/07-mara.png": [
+  "42b29b8b227c3bd2be03a164c7bbf1e04f3a5dc6c11401c438f3cca018fb06eb",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/08-journal.png": [
+  "9509140dad52ee4248247bbd92af8fa923ad6ee29122e56a190faeecd45e9f58",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/08-painted-title.png": [
+  "60e578b453f83fc20668ffa24c7f9431dc7f597dee1367c1ae3ef2f7833f6d88",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/09-enemies.png": [
+  "55a351d507f9e36b70c6d11e6ce234296d6f8bac3dc393a0867438285f387881",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/09-signature-room.png": [
+  "242c5826f6ebc4073f3a86b130f0cbc40a0e67920f8f22687a562b690832f8ee",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/10-keeper-after.webp": [
+  "7b17a67815a80306f35abcbf99871fec73f0b86f0b0a26126e7fa477a31fc488",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/10-keeper-before.webp": [
+  "16e5def6c0acec438b42b6d6459f4e03b8278c5cbcbc7ae24f7e32a861951edf",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/11-relic-choice.png": [
+  "c37807a51c040a901d2e3db970a253bbee3e567116bb71600a02c7febb95d4c4",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/12-mobile-camp.png": [
+  "b7ad3aac43b4ca9eba2af6f4cf94cd872865a11db8a9584a81ec0c42bc7a399c",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/12-sale-value.png": [
+  "d63becefbfdc33442fc269a654b9801a504c58285e285c16c4bf5cb6ddc1e797",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/13-room-plan-1.png": [
+  "646f3bc23748fe29c4ba6468ad2baadd4bee558fb7a9bffd31e6ad1c39025b80",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/13-room-plan-2.png": [
+  "bd422c8d964e5c268fca0b615e795201707afbed719be8f38099a89b52415ddd",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/14-archive-depth.png": [
+  "3b0011dafa60f90a76fed8a925ea89e3160c68025772ab840fbb3159ebd9d3d6",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/14-depth-art-target.png": [
+  "cdc722a1bef7540d5f00073130e568d614feb80b607dd1a0608c29e0c94bcecb",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/14-mourning-fields.png": [
+  "4e44e233b3618a05d3ca7fb8c85a5c35ccafd8ba4ece958494f07f9be9c3648d",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/15-abbey-exploration.png": [
+  "60678f40edd8e74e2aa619c38cc2b6b3b6c3ae2c5867788d5ccc4b77146b33ef",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/15-camera-concepts.png": [
+  "865ae19e21ea8901a8b5e6370410eaf99dbcc58a3f93f2606a1028a857cf1192",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/15-equipment-concepts.png": [
+  "24831d0cece6e17688b566bc7e5ce2c5026e77d09513abccbd9863aa3ee27147",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/16-worn-armor-study.png": [
+  "6396b2db1943366386fb53bc8751dc43c4b13f3ee5c2126f2d5ebcaeea26f96b",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/17-regional-lanterns.png": [
+  "c7eb22b35709bb2a8a76862371b29a058c1a71ddc86fb9d182d264b70676c8ff",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/17-regional-materials.png": [
+  "1b0bf595f2d3f5f50f2625ebc14d6037789456c2de103baee9e2fab5c965d6be",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/17-regional-routes.png": [
+  "282087808df8936d67ff3777f0038bb0bd085769adc79db45361090cfbd6ca81",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/18-painted-courtyard.png": [
+  "9193f9ceccd6514553144aeddeb8cde36aa3dafed60caba85a19d894f164ccdb",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/19-camera-ipad-gallery.png": [
+  "e28b668f5494140161bf0c255cd1ef46bf3aa9336fab82e3215b079825d5f620",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/19-camera-phone-boss.png": [
+  "da609588e10fdf2a436fc7ce46e6608728eea0797b004cdcb9d44c4c2e1d6a37",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/20-cathedral-after.png": [
+  "26e00183f7ae88b6b35d5238cfd9b35f98e7778b87b4049358031cc5e1edff5a",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/20-cathedral-before.png": [
+  "a9ce0be7b2e73fb3adc4105213f7161fa653e075fb735b5c19b9afbfc1147ca4",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/21-camp-after.png": [
+  "85b7029fec204956e8f06e42ff51509cf9a9afaa282c8a0e9417ed8837e0a3a7",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/21-camp-before.png": [
+  "288c226f56a910bd8148fe342fcfcc98b8437fdfc6a524f041c0a0d2147027f2",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/21-gloam-after.png": [
+  "d7c36bfebeef1bf2a013ca539696bcefb3d3a094c4cd15680df50a4f68425c4a",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/21-gloam-before.png": [
+  "5f130138edc3fec8ee1771f8e77f263da0d6f41c0e5eb23e12cdfda5037fdea8",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/23-hearth-after.png": [
+  "262f0f492e7ba56d4c1233af97e4bfc03599f816daf88ae780ad0bd9ac909b29",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/23-hearth-before.png": [
+  "be3ee52fdd4160e34dfde185f3c28f3b7502e9ea8af4274224e87843e97dda8f",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/23-hearth-cutaway.png": [
+  "bbacb059ebe94107f1bbd2fd5168f8973e57569fa4f86cad87d28a5ceba9e78d",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/24-keeper-after.png": [
+  "020325b93746398a8b074659a665f3f784f53d042fd7f5e62342ad14980a9ad9",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/24-keeper-before.png": [
+  "1a741ce71cd8a4be05ccff293cdf94567a1656b8406ab8bf63f27d944a53834f",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/24-keeper-pose-art.png": [
+  "1ded08af87138cf557b0c084c06ed5d0d8d15530b85a42308d1cf5c6404de9b9",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/25-chapel-portrait.png": [
+  "8a4cb4859149b1cb774dadb3113c8b2b2fd3d9684003e51ee7286f73b0353c99",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/25-chapel-wide.png": [
+  "e79a72dc0712a2ddf7affb68a2419cc8fd3119e3f43c4dc400a4d8e5baf8812f",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/26-keeper-value-close.png": [
+  "bc1bae7ea3722c4f853622a8436e69a5f9a5b9ec197a10ea57b6182015b35421",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/26-keeper-value-wide.png": [
+  "5e3cd25ab53c45215774ee435058d2d7569aac72ead08cb2ea2b41f0bde0a97a",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/27-chapel-counterplay.png": [
+  "ba6ab6b5dec1dd4d9cfd0ed1969894e354635f65c945b2e304b087aac23e15db",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/27-chapel-narrow-light.png": [
+  "b5ecf9a287e59e9289a3a36bd22046470094091d4f5f0aa766f2f638e5e04926",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/28-responsive-counter.png": [
+  "36c5f7cd22d26b89875c9d11404da0f48a636755372d5f0da338da890ecb44b7",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/28-responsive-travel.png": [
+  "781837a2604c45558e89c6d6b9b94ef60e2c61702818af336639027727f5e83a",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/29-main-clarity-after.png": [
+  "93f0c32c7f2e7da69618dd50f7ff28e03a0d7d51033bbfe61b813ac60821c392",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/29-main-clarity-before.png": [
+  "e9561b4a6d66a89ac9da0ead9e107afcd5d08da2ffc29f1c417398f9ef3435ee",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/30-first-threat-after.png": [
+  "3210b68c22cbc0e2006f1f2e8638d7bf2b0d95c0ca5a1163036f037c3593e753",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/30-first-threat-before.png": [
+  "49d22d3e8803f6b3c21992e407419e9107795eb1ebe54f1dd764f8f8744375f6",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/31-camp-cohesion-after.png": [
+  "51310aa0a4303bce9accb949b9650a2a5aced6402c2b959d538b5a504adf5ad4",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/31-camp-cohesion-before.png": [
+  "364bfbb1b438d80e315c033e3b634ba7889f04d0fb74bf9789b15a63a29650e6",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/32-vigil-after.png": [
+  "78c01f3a29dadd587adf899aeba4342126987968ed5e52aba0e1b3f42ee92da9",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/32-vigil-before.png": [
+  "041785f82b807b684d3981f430da763dff147836db4c1ce593d2e85cbda6e06c",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/images/32-vigil-wide.png": [
+  "374013a137789dcb089d26992daf67f8d9904821259017e329bfc058abbda3e3",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/keeper-study/assets/camp-current.png": [
+  "95251026942c73f3f647e81b5260778a4f2a9be640a555e77cfb0b28cd756252",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/keeper-study/assets/camp-painted.png": [
+  "c34171d9dc87f5c9d0294c161ffaa102722ac103c149cb8c10f0a47ea2ccedd8",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/keeper-study/assets/dungeon-current.png": [
+  "1a741ce71cd8a4be05ccff293cdf94567a1656b8406ab8bf63f27d944a53834f",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/keeper-study/assets/dungeon-painted.png": [
+  "020325b93746398a8b074659a665f3f784f53d042fd7f5e62342ad14980a9ad9",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/keeper-study/assets/keeper-poses.png": [
+  "1ded08af87138cf557b0c084c06ed5d0d8d15530b85a42308d1cf5c6404de9b9",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/keeper-study/provenance.json": [
+  "bcf3baf6e5113bed6e156a0c4a227ff7be7937b2f082153e8dd094a7bd94a485",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/painted-chapel/assets.json": [
+  "73296e60e684bb9b92d13deae7d214f61f02a8fc484e2d3aa5446e72ad88c27b",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/painted-chapel/assets/chapel-background.png": [
+  "f357df49230ba0cc044db0c17cb0f07ac5d2999f6ebff7a57d66106774cb4d4d",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/painted-chapel/assets/keeper-value-body-clean.png": [
+  "9044a50135275b19648fd61926c02409c31c88b3968266f8f3e58f17879bb38f",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/painted-chapel/assets/keeper-value-sheet.png": [
+  "ae84a2fbb3d01f27e95c7b6e5302d06b5b9840183ccadb9d179ad1f8d64a0ca4",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/painted-chapel/assets/lampless.png": [
+  "884ec8ec23058a40a0ea417facd4bd8061f2f061ac95a2acb5604e49c7c47915",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/painted-chapel/assets/motion-enemy/enemy-00.png": [
+  "0e1cab0b358ed99e107281496f06b123ccb4b9e4eb18eb02000d516be46a3d50",
+  "reference only, motion provenance in sibling manifest"
+ ],
+ "development/painted-chapel/assets/motion-enemy/enemy-01.png": [
+  "8056431e3f8d9cf695b57d6f20febae1c9fd5f413ee2f4def9443185b87ccd07",
+  "reference only, motion provenance in sibling manifest"
+ ],
+ "development/painted-chapel/assets/motion-enemy/enemy-02.png": [
+  "bc59a206fd1b15520b2a9287390131de8bb87bcc9d034e9293674517bb2a4cb8",
+  "reference only, motion provenance in sibling manifest"
+ ],
+ "development/painted-chapel/assets/motion-enemy/enemy-03.png": [
+  "8ed5fbc5359df982e1a745efd1a35d8ac4a6927cdef747125e1fefad331cbea7",
+  "reference only, motion provenance in sibling manifest"
+ ],
+ "development/painted-chapel/assets/motion-enemy/manifest.json": [
+  "ba29cb244e85b352f70b0e447f581ed89c47cde259e518faf2db23895728ee8d",
+  "reference only, motion provenance in sibling manifest"
+ ],
+ "development/painted-chapel/assets/motion-keeper/keeper-00.png": [
+  "d0ec32613e63b09eb6f1d2f668ecc4702b9fff232f960fd753fde8cbdc8374ef",
+  "reference only, motion provenance in sibling manifest"
+ ],
+ "development/painted-chapel/assets/motion-keeper/keeper-01.png": [
+  "9a79552ca0241e790c9840c65cb35da9e19d1362b3fbf88839679d0d153dd928",
+  "reference only, motion provenance in sibling manifest"
+ ],
+ "development/painted-chapel/assets/motion-keeper/keeper-02.png": [
+  "b61977b09b6062dd7b7f436ff1530ba967d858947ced6012892db463e1c838d3",
+  "reference only, motion provenance in sibling manifest"
+ ],
+ "development/painted-chapel/assets/motion-keeper/keeper-03.png": [
+  "c4ab5e64c43d9e989f15a3fc9a7d0fa8da4bfefb9222f27cd80fd1df1047abc0",
+  "reference only, motion provenance in sibling manifest"
+ ],
+ "development/painted-chapel/assets/motion-keeper/manifest.json": [
+  "f82c819bf91b1f120b0eec55ac0209847debfa785b8fd59be1cd69d4289cd072",
+  "reference only, motion provenance in sibling manifest"
+ ],
+ "development/painted-chapel/assets/value-registration.json": [
+  "3ce2977bf5c0957b105c8f9083a148cfb93d2e985d9ab7e467d886a32b6e56f8",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/workshop/images/workshop-camera-concept.png": [
+  "865ae19e21ea8901a8b5e6370410eaf99dbcc58a3f93f2606a1028a857cf1192",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/workshop/images/workshop-exploration-concept.png": [
+  "60678f40edd8e74e2aa619c38cc2b6b3b6c3ae2c5867788d5ccc4b77146b33ef",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/workshop/images/workshop-gear-concept.png": [
+  "24831d0cece6e17688b566bc7e5ce2c5026e77d09513abccbd9863aa3ee27147",
+  "excluded, historical generated or unverified source"
+ ],
+ "development/workshop/images/workshop-gear-render.png": [
+  "6396b2db1943366386fb53bc8751dc43c4b13f3ee5c2126f2d5ebcaeea26f96b",
+  "excluded, historical generated or unverified source"
+ ]
+}
